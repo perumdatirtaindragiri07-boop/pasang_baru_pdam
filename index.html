@@ -261,9 +261,15 @@
                                     </div>
                                 </div>
 
-                                <div class="pt-2 border-t">
-                                    <label class="block text-[11px] font-semibold text-blue-900">NAMA PETUGAS PELAYANAN</label>
-                                    <input type="text" id="petugas_pelayanan" class="w-full text-xs border border-blue-300 rounded px-2 py-1.5 bg-blue-50 focus:ring-2 focus:ring-blue-500 uppercase" placeholder="Nama petugas">
+                                <div class="pt-2 border-t space-y-2">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-blue-900">NAMA PETUGAS PELAYANAN</label>
+                                        <input type="text" id="petugas_pelayanan" class="w-full text-xs border border-blue-300 rounded px-2 py-1.5 bg-blue-50 focus:ring-2 focus:ring-blue-500 uppercase" placeholder="Nama petugas pelayanan">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-emerald-900">NAMA PETUGAS PELAKSANA PEMASANGAN</label>
+                                        <input type="text" id="petugas_pelaksana" class="w-full text-xs border border-emerald-300 rounded px-2 py-1.5 bg-emerald-50/70 focus:ring-2 focus:ring-emerald-500 uppercase" placeholder="Nama petugas pelaksana pemasangan">
+                                    </div>
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-3 pt-2 border-t">
@@ -643,6 +649,7 @@
                         no_pendaftaran: item.no_pendaftaran || item.No_Pendaftaran || `REG/PLB/2026/${String(index+1).padStart(3, '0')}`,
                         no_register: item.no_register || item.No_Register || '-',
                         petugas_pelayanan: item.petugas_pelayanan || item.Petugas || '',
+                        petugas_pelaksana: item.petugas_pelaksana || item.Petugas_Pelaksana || '',
                         nama_pemohon: item.nama_pemohon || item.Nama_Pemohon || '',
                         alamat_pemohon: item.alamat_pemohon || item.alamat_domisili || item.Alamat || '',
                         kel_kec: item.wilayah || item.kel_kec || item.Wilayah || '',
@@ -734,6 +741,7 @@
                 no_pendaftaran: document.getElementById('no_pendaftaran').value,
                 no_register: document.getElementById('no_register').value || '-',
                 petugas_pelayanan: document.getElementById('petugas_pelayanan').value.toUpperCase(),
+                petugas_pelaksana: document.getElementById('petugas_pelaksana').value.toUpperCase(),
                 nama_pemohon: document.getElementById('nama_pemohon').value.toUpperCase(),
                 alamat_pemohon: document.getElementById('alamat_pemohon').value.toUpperCase(),
                 kel_kec: document.getElementById('kel_kec').value,
@@ -829,7 +837,8 @@
             document.getElementById('edit_id').value = item.id;
             document.getElementById('no_pendaftaran').value = item.no_pendaftaran;
             document.getElementById('no_register').value = item.no_register;
-            document.getElementById('petugas_pelayanan').value = item.petugas_pelayanan;
+            document.getElementById('petugas_pelayanan').value = item.petugas_pelayanan || '';
+            document.getElementById('petugas_pelaksana').value = item.petugas_pelaksana || '';
             document.getElementById('nama_pemohon').value = item.nama_pemohon;
             document.getElementById('alamat_pemohon').value = item.alamat_pemohon;
             document.getElementById('kel_kec').value = item.kel_kec;
@@ -991,6 +1000,7 @@
         function generateSuratHTML(d) {
             const tanggalCetak = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
             const petugasName = d.petugas_pelayanan || '...........................';
+            const pelaksanaName = d.petugas_pelaksana || '...........................';
             
             return `
             <!DOCTYPE html>
@@ -1051,6 +1061,7 @@
                                     <div class="p-1.5 space-y-1">
                                         <div class="grid grid-cols-12"><span class="col-span-6 font-semibold">NO. PENDAFTARAN</span><span class="col-span-1">:</span><span class="col-span-5 font-bold text-center border-b border-black text-xs text-blue-900">${d.no_pendaftaran}</span></div>
                                         <div class="grid grid-cols-12"><span class="col-span-6 font-semibold">NO. REGISTER</span><span class="col-span-1">:</span><span class="col-span-5 font-black text-center text-red-600 text-sm tracking-wider">${d.no_register || '-'}</span></div>
+                                        <div class="grid grid-cols-12 pt-0.5 border-t border-gray-300"><span class="col-span-6 font-semibold">PETUGAS PEMASANGAN</span><span class="col-span-1">:</span><span class="col-span-5 font-bold uppercase text-[9.5px]">${d.petugas_pelaksana || '-'}</span></div>
                                     </div>
                                 </div>
 
@@ -1146,13 +1157,13 @@
                         <div class="grid grid-cols-12 gap-4 text-[9.5px]">
                             <div class="col-span-7 space-y-1">
                                 <p class="font-bold uppercase underline">KETENTUAN :</p>
-                                <p class="text-justify leading-tight">DENGAN MENGAJUKAN PERMOHONAN BARU INI, MAKA CALON PELANGGAN DIANGGAP TUNDUK TERHADAP KETENTUAN PERATURAN YANG BERLAKU DI PERUMDA AIR MINUM TIRTA INDRAGIRI. PENGISIAN DATA YANG TIDAK BENAR AKAN MENGA KIBATKAN DITANGGUHKANNYA PERMOHONAN INI.</p>
+                                <p class="text-justify leading-tight">DENGAN MENGAJUKAN PERMOHONAN BARU INI, MAKA CALON PELANGGAN DIANGGAP TUNDUK TERHADAP KETENTUAN PERATURAN YANG BERLAKU DI PERUMDA AIR MINUM TIRTA INDRAGIRI. PENGISIAN DATA YANG TIDAK BENAR AKAN MENGAKIBATKAN DITANGGUHKANNYA PERMOHONAN INI.</p>
                                 <p class="font-bold uppercase underline pt-1">PERSYARATAN PEMASANGAN BARU :</p>
                                 <ol class="list-decimal pl-4 space-y-0.5 text-[9px]">
                                     <li>LOKASI SUDAH ADA JARINGAN PIPA PERUMDA AIR MINUM TIRTA INDRAGIRI.</li>
                                     <li>MENYERAHKAN FOTO COPY KARTU TANDA PENDUDUK (KTP) DAN KARTU KELUARGA (KK).</li>
                                     <li>MENYERTAKAN GAMBAR LOKASI JALAN.</li>
-                                    <li>MENGISI FORMUUR DAN PERNYATAAN PELANGGAN DENGAN BAIK.</li>
+                                    <li>MENGISI FORMULIR DAN PERNYATAAN PELANGGAN DENGAN BAIK.</li>
                                     <li>MENANDATANGANI SURAT PERNYATAAN PELANGGAN DENGAN MATERAI Rp. 10.000.</li>
                                 </ol>
                             </div>
@@ -1164,17 +1175,21 @@
                         </div>
                     </div>
 
-                    <!-- TANDA TANGAN PEJABAT BAWAH -->
-                    <div class="grid grid-cols-2 gap-4 pt-3 border-t border-dashed border-black text-center text-[10px]" style="margin-top: 0.5cm;">
+                    <!-- TANDA TANGAN PEJABAT & PETUGAS BAWAH (3 KOLOM) -->
+                    <div class="grid grid-cols-3 gap-2 pt-3 border-t border-dashed border-black text-center text-[10px]" style="margin-top: 0.5cm;">
                         <div class="flex flex-col items-center">
                             <p class="font-bold uppercase mb-0.5">DIKETAHUI OLEH,</p>
                             <img src="${QR_SIGN_URL}" class="w-16 h-16 my-0.5 object-contain">
-                            <p class="font-bold text-[11px] underline uppercase">MUSMULIADI, S.Mn</p>
-                            <p class="font-semibold text-[9.5px]">KABAG LANGGANAN</p>
+                            <p class="font-bold text-[10.5px] underline uppercase">MUSMULIADI, S.Mn</p>
+                            <p class="font-semibold text-[9px]">KABAG LANGGANAN</p>
+                        </div>
+                        <div class="flex flex-col items-center justify-end pb-0.5">
+                            <p class="font-bold uppercase mb-14 leading-tight">PETUGAS PELAKSANA<br>PEMASANGAN,</p>
+                            <p class="font-bold text-[10.5px] underline uppercase">${pelaksanaName}</p>
                         </div>
                         <div class="flex flex-col items-center justify-end pb-0.5">
                             <p class="font-bold uppercase mb-14">PETUGAS PELAYANAN,</p>
-                            <p class="font-bold text-[11px] underline uppercase">${petugasName}</p>
+                            <p class="font-bold text-[10.5px] underline uppercase">${petugasName}</p>
                         </div>
                     </div>
                 </div>
@@ -1424,6 +1439,7 @@
                 no_pendaftaran: document.getElementById('no_pendaftaran').value || 'REG/PLB/2026/001',
                 no_register: document.getElementById('no_register').value || '-',
                 petugas_pelayanan: document.getElementById('petugas_pelayanan').value.toUpperCase(),
+                petugas_pelaksana: document.getElementById('petugas_pelaksana').value.toUpperCase(),
                 nama_pemohon: document.getElementById('nama_pemohon').value.toUpperCase() || ' (KOSONG) ',
                 alamat_pemohon: document.getElementById('alamat_pemohon').value.toUpperCase() || ' - ',
                 kel_kec: document.getElementById('kel_kec').value || 'TEMBILAHAN KOTA',
