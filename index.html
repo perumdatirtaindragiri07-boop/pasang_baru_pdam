@@ -17,9 +17,26 @@
             font-family: 'Inter', sans-serif;
             background-color: #f3f4f6;
         }
+        /* Badge Kredit Statis yang Indah */
+        .creator-badge {
+            position: fixed;
+            bottom: 18px;
+            right: 20px;
+            z-index: 50;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.92), rgba(49, 46, 129, 0.95));
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.4), 0 0 12px rgba(99, 102, 241, 0.25);
+        }
+        @media print {
+            .creator-badge {
+                display: none !important;
+            }
+        }
     </style>
 </head>
-<body class="text-gray-800 antialiased">
+<body class="text-gray-800 antialiased pb-16">
 
     <!-- Header Navigation -->
     <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-lg">
@@ -32,8 +49,10 @@
                 <div>
                     <h1 class="text-lg font-bold tracking-wide">PERUMDA TIRTA INDRAGIRI</h1>
                     <p class="text-xs text-blue-200">Kabupaten Indragiri Hilir - Tembilahan</p>
-<p class="text-xs text-blue-200">Produk By. MUSMULIADI, S.Mn - 2026</p>
-
+                    <div class="inline-flex items-center space-x-1.5 mt-1 bg-white/10 border border-white/20 px-2.5 py-0.5 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        <span class="text-[10px] font-semibold tracking-wider text-amber-200 uppercase">Product By. MUSMULIADI, S.Mn &bull; 2026</span>
+                    </div>
                 </div>
             </div>
             <!-- Navigation Tabs -->
@@ -145,7 +164,7 @@
             </div>
 
             <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-                <div class="bg-gradient-to-r from-blue-900 to-blue-800 px-6 py-4 flex justify-between items-center text-white">
+                <div class="bg-gradient-to-r from-blue-900 to-blue-800 px-6 py-4 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 text-white">
                     <div>
                         <h2 class="text-lg font-bold" id="form-title-text">Formulir Permohonan Langganan Baru</h2>
                         <p class="text-xs text-blue-200">Silakan lengkapi data calon pelanggan sambungan rumah baru</p>
@@ -254,11 +273,14 @@
                                 
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-[11px] font-semibold text-gray-600">NO. PENDAFTARAN (KODE)</label>
-                                        <input type="text" id="no_pendaftaran" readonly class="w-full text-sm font-bold text-blue-700 bg-gray-100 border border-gray-300 rounded px-2 py-1.5" placeholder="Otomatis">
+                                        <div class="flex justify-between items-center mb-0.5">
+                                            <label class="block text-[11px] font-semibold text-gray-600">NO. PENDAFTARAN (KODE)</label>
+                                            <button type="button" onclick="resetNomorUrut()" class="text-[10px] text-rose-600 hover:text-rose-800 font-bold underline cursor-pointer" title="Kembalikan nomor urut ke 1">Reset 001</button>
+                                        </div>
+                                        <input type="text" id="no_pendaftaran" readonly class="w-full text-sm font-bold text-blue-700 bg-blue-50 border border-blue-300 rounded px-2 py-1.5" placeholder="Otomatis">
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] font-semibold text-gray-600">NO. REGISTER</label>
+                                        <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">NO. REGISTER</label>
                                         <input type="text" id="no_register" class="w-full text-sm font-bold text-red-600 bg-white border border-gray-300 rounded px-2 py-1.5 focus:ring-2 focus:ring-red-500 uppercase" placeholder="Cth: 10905">
                                     </div>
                                 </div>
@@ -480,7 +502,7 @@
                             Batal Edit
                         </button>
                         <div class="flex space-x-3 ml-auto">
-                            <button type="reset" onclick="resetFormCustom()" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 transition cursor-pointer">
+                            <button type="button" onclick="handleResetFormButton()" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300 transition cursor-pointer">
                                 Reset Form
                             </button>
                             <button type="submit" id="btn-submit-text" class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition shadow flex items-center space-x-2 cursor-pointer">
@@ -544,6 +566,17 @@
 
     </main>
 
+    <!-- BADGE STATIS PRODUCT BY MUSMULIADI, S.Mn -->
+    <div class="creator-badge text-white px-4 py-2 rounded-full flex items-center space-x-2.5 select-none">
+        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-200 text-blue-950 flex items-center justify-center shadow-inner">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+        </div>
+        <div class="leading-tight">
+            <p class="text-[9px] text-blue-200 uppercase tracking-widest font-medium">Product By</p>
+            <p class="text-xs font-extrabold tracking-wide text-amber-300">MUSMULIADI, S.Mn</p>
+        </div>
+    </div>
+
     <!-- JavaScript & Modul Cloud API -->
     <script>
         lucide.createIcons();
@@ -603,6 +636,52 @@
         let chartWilayahInstance = null;
         let chartTarifInstance = null;
 
+        // ================= SISTEM PENOMORAN OTOMATIS (NAIK +1 & BISA RESET KE 1) =================
+        function getRegCounter() {
+            const saved = localStorage.getItem('perumda_reg_counter');
+            if (saved !== null && !isNaN(parseInt(saved, 10)) && parseInt(saved, 10) >= 1) {
+                return parseInt(saved, 10);
+            }
+            return 1;
+        }
+
+        function setRegCounter(val) {
+            const num = Math.max(1, parseInt(val, 10) || 1);
+            localStorage.setItem('perumda_reg_counter', String(num));
+        }
+
+        function generateNoPendaftaran() {
+            const count = getRegCounter();
+            return `REG/PLB/2026/${String(count).padStart(3, '0')}`;
+        }
+
+        function resetNomorUrut() {
+            if (confirm('Reset Nomor Pendaftaran (Kode) kembali ke nomor urut 1 (REG/PLB/2026/001)?')) {
+                setRegCounter(1);
+                document.getElementById('no_pendaftaran').value = generateNoPendaftaran();
+                alert('Nomor Pendaftaran berhasil direset ke REG/PLB/2026/001.');
+            }
+        }
+
+        function handleResetFormButton() {
+            document.getElementById('formPermohonan').reset();
+            document.getElementById('edit_id').value = '';
+            document.getElementById('kode_pos').value = '';
+            document.getElementById('kode_pos_domisili').value = '';
+            document.querySelectorAll('input[name="jenis_bangunan"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[name="status_plg"]').forEach(el => el.checked = false);
+            toggleNoPelanggan(false);
+
+            // Reset nomor urut kembali ke 1 sesuai permintaan
+            setRegCounter(1);
+            document.getElementById('no_pendaftaran').value = generateNoPendaftaran();
+
+            document.getElementById('form-title-text').innerText = "Formulir Permohonan Langganan Baru";
+            document.getElementById('btn-submit-text').innerHTML = `<i data-lucide="save" class="w-4 h-4"></i><span>Simpan Permohonan</span>`;
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            lucide.createIcons();
+        }
+
         function getBiayaSambunganBaru(tarif) {
             const t = (tarif || '').toUpperCase();
             if (t.includes('NON NIAGA') || t === 'NC') {
@@ -621,7 +700,7 @@
             applyDashboardLogo();
             await loadDataFromCloud();
             
-            // Set form kosong saat pertama kali dimuat
+            // Set form dengan nomor pendaftaran aktif tanpa mereset counter
             resetFormCustom();
 
             const tempatPakaiSelect = document.getElementById('tempat_pakai');
@@ -689,11 +768,6 @@
             updateDashboardStats();
         }
 
-        function generateNoPendaftaran() {
-            const count = permohonanList.length + 1;
-            return `REG/PLB/2026/${String(count).padStart(3, '0')}`;
-        }
-
         function switchTab(tabId) {
             ['dashboard', 'form', 'recap'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
@@ -704,6 +778,9 @@
             
             if(tabId === 'dashboard') {
                 updateDashboardStats();
+            }
+            if(tabId === 'form' && !document.getElementById('edit_id').value) {
+                document.getElementById('no_pendaftaran').value = generateNoPendaftaran();
             }
         }
 
@@ -740,7 +817,7 @@
 
             const entryData = {
                 id: editId ? Number(editId) : Date.now(),
-                no_pendaftaran: document.getElementById('no_pendaftaran').value,
+                no_pendaftaran: document.getElementById('no_pendaftaran').value || generateNoPendaftaran(),
                 no_register: document.getElementById('no_register').value || '-',
                 petugas_pelayanan: document.getElementById('petugas_pelayanan').value.toUpperCase(),
                 petugas_pelaksana: document.getElementById('petugas_pelaksana').value.toUpperCase(),
@@ -773,9 +850,8 @@
                 jumlah_biaya: 'Rp. ' + infoBiaya.nominal
             };
 
-            // Payload khusus sesuai urutan 8 kolom Google Sheets
             const existingItem = editId ? permohonanList.find(i => i.id === Number(editId)) : null;
-            const noUrutVal = existingItem && existingItem.no_urut ? existingItem.no_urut : (permohonanList.length + 1);
+            const noUrutVal = existingItem && existingItem.no_urut ? existingItem.no_urut : getRegCounter();
             entryData.no_urut = noUrutVal;
 
             const cloudPayload = {
@@ -823,6 +899,8 @@
                 resetFormMode();
             } else {
                 permohonanList.unshift(entryData);
+                // Naikkan nomor urut +1 untuk formulir berikutnya
+                setRegCounter(getRegCounter() + 1);
                 alert('Data permohonan berhasil disimpan ke Cloud!');
                 resetFormCustom();
             }
@@ -885,11 +963,11 @@
         function resetFormCustom() {
             document.getElementById('formPermohonan').reset();
             document.getElementById('edit_id').value = '';
+            // Tetap mempertahankan dan menampilkan nomor pendaftaran aktif
             document.getElementById('no_pendaftaran').value = generateNoPendaftaran();
             document.getElementById('kode_pos').value = '';
             document.getElementById('kode_pos_domisili').value = '';
             
-            // Set uncheck radio buttons secara manual jika diperlukan
             document.querySelectorAll('input[name="jenis_bangunan"]').forEach(el => el.checked = false);
             document.querySelectorAll('input[name="status_plg"]').forEach(el => el.checked = false);
             toggleNoPelanggan(false);
@@ -1438,7 +1516,7 @@
             const jenisBangunanEl = document.querySelector('input[name="jenis_bangunan"]:checked');
             const statusPlgEl = document.querySelector('input[name="status_plg"]:checked');
             return {
-                no_pendaftaran: document.getElementById('no_pendaftaran').value || 'REG/PLB/2026/001',
+                no_pendaftaran: document.getElementById('no_pendaftaran').value || generateNoPendaftaran(),
                 no_register: document.getElementById('no_register').value || '-',
                 petugas_pelayanan: document.getElementById('petugas_pelayanan').value.toUpperCase(),
                 petugas_pelaksana: document.getElementById('petugas_pelaksana').value.toUpperCase(),
@@ -1486,9 +1564,17 @@
             <body>
                 <div class="page text-[11px]">
                     <div class="flex items-center border-b-2 border-black pb-3 mb-5">
-                        <img src="${LOGO_PEMDA_URL}" class="w-14 h-16 object-contain mr-4">
-                        <div class="text-center flex-grow"><h2 class="font-extrabold text-base uppercase">PERUMDA TIRTA INDRAGIRI</h2><p class="text-[10px]">REKAPITULASI PERMOHONAN LANGGANAN BARU</p></div>
-                        <img src="${LOGO_INSTANSI_URL}" class="w-14 h-16 object-contain ml-4">
+                        <img src="${LOGO_PEMDA_URL}" class="w-16 h-18 object-contain mr-4">
+                        <div class="text-center flex-grow">
+                            <h2 class="font-bold text-base uppercase tracking-wide">PEMERINTAH KABUPATEN INDRAGIRI HILIR</h2>
+                            <h1 class="font-extrabold text-xl uppercase tracking-wider my-0.5">PERUMDA TIRTA INDRAGIRI</h1>
+                            <p class="text-[9.5px] font-medium">Jalan M. Boya No. 07 Telp/Fax. (0768) 325200 / 21003 Email : pdamtirtaindragiri07@gmail.com</p>
+                            <h3 class="font-bold text-xs tracking-widest mt-0.5">TEMBILAHAN - INHIL - RIAU</h3>
+                        </div>
+                        <img src="${LOGO_INSTANSI_URL}" class="w-16 h-18 object-contain ml-4">
+                    </div>
+                    <div class="text-center mb-4">
+                        <h3 class="font-bold text-sm uppercase underline decoration-1 underline-offset-2">REKAPITULASI PERMOHONAN LANGGANAN BARU</h3>
                     </div>
                     <table class="w-full border-collapse border border-black mb-6">
                         <thead><tr class="bg-gray-200 text-center font-bold"><th class="border border-black p-1">NO</th><th class="border border-black p-1">REG</th><th class="border border-black p-1">NO.REG</th><th class="border border-black p-1">NAMA</th><th class="border border-black p-1">ALAMAT</th><th class="border border-black p-1">PETUGAS</th><th class="border border-black p-1">TARIF</th><th class="border border-black p-1">JUMLAH</th></tr></thead>
